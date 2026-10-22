@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Laravel environment and dependencies
+/src/.env
+/src/vendor/
+/src/node_modules/
+
+# Laravel runtime files
+/src/storage/logs/*
+/src/storage/framework/cache/data/*
+/src/storage/framework/sessions/*
+/src/storage/framework/views/*
+
+# IDE and operating system
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Private keys
+*.pem
+*.key

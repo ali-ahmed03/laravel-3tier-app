@@ -1,0 +1,367 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image laravel-3tier-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 528B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 863B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/composer:2
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/php:8.4-fpm-bookworm
+#4 DONE 0.4s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 216B done
+#5 DONE 0.0s
+
+#6 [stage-0 1/6] FROM docker.io/library/php:8.4-fpm-bookworm@sha256:df5a5113e1179ddf4560cd15727eb3812f6457829756d2a96c6c11bb4c250089
+#6 resolve docker.io/library/php:8.4-fpm-bookworm@sha256:df5a5113e1179ddf4560cd15727eb3812f6457829756d2a96c6c11bb4c250089 0.0s done
+#6 CACHED
+
+#7 FROM docker.io/library/composer:2@sha256:da624c2c705d54e2f5a9bb77a5dc6c7d091711433ebefd7035672e84c2010fee
+#7 resolve docker.io/library/composer:2@sha256:da624c2c705d54e2f5a9bb77a5dc6c7d091711433ebefd7035672e84c2010fee 0.0s done
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 4.10kB done
+#8 DONE 0.0s
+
+#9 [stage-0 2/6] RUN apt-get update && apt-get install -y --no-install-recommends     git     unzip     libicu-dev     libzip-dev     && docker-php-ext-install         pdo_mysql         mbstring         bcmath         intl         zip         opcache     && apt-get clean     && rm -rf /var/lib/apt/lists/*
+#9 0.242 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#9 0.253 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#9 0.253 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#9 0.316 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#9 0.420 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#9 0.466 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [355 kB]
+#9 1.531 Fetched 9394 kB in 1s (7251 kB/s)
+#9 1.531 Reading package lists...
+#9 2.120 Reading package lists...
+#9 2.739 Building dependency tree...
+#9 2.883 Reading state information...
+#9 3.022 The following additional packages will be installed:
+#9 3.024   git-man icu-devtools libcurl3-gnutls liberror-perl libexpat1 libzip4
+#9 3.024   zlib1g-dev
+#9 3.025 Suggested packages:
+#9 3.025   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#9 3.025   gitk gitweb git-cvs git-mediawiki git-svn icu-doc zip
+#9 3.025 Recommended packages:
+#9 3.025   less ssh-client
+#9 3.102 The following NEW packages will be installed:
+#9 3.103   git git-man icu-devtools libcurl3-gnutls liberror-perl libexpat1 libicu-dev
+#9 3.104   libzip-dev libzip4 unzip zlib1g-dev
+#9 3.128 0 upgraded, 11 newly installed, 0 to remove and 0 not upgraded.
+#9 3.128 Need to get 21.7 MB of archives.
+#9 3.128 After this operation, 101 MB of additional disk space will be used.
+#9 3.128 Get:1 http://deb.debian.org/debian bookworm/main amd64 libcurl3-gnutls amd64 7.88.1-10+deb12u15 [386 kB]
+#9 3.136 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+#9 3.139 Get:3 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]
+#9 3.139 Get:4 http://deb.debian.org/debian bookworm/main amd64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#9 3.151 Get:5 http://deb.debian.org/debian bookworm/main amd64 git amd64 1:2.39.5-0+deb12u3 [7264 kB]
+#9 3.205 Get:6 http://deb.debian.org/debian bookworm/main amd64 icu-devtools amd64 72.1-3+deb12u1 [206 kB]
+#9 3.208 Get:7 http://deb.debian.org/debian bookworm/main amd64 libicu-dev amd64 72.1-3+deb12u1 [10.3 MB]
+#9 3.278 Get:8 http://deb.debian.org/debian bookworm/main amd64 libzip4 amd64 1.7.3-1+b1 [55.5 kB]
+#9 3.279 Get:9 http://deb.debian.org/debian bookworm/main amd64 zlib1g-dev amd64 1:1.2.13.dfsg-1 [916 kB]
+#9 3.284 Get:10 http://deb.debian.org/debian bookworm/main amd64 libzip-dev amd64 1.7.3-1+b1 [163 kB]
+#9 3.286 Get:11 http://deb.debian.org/debian-security bookworm-security/main amd64 unzip amd64 6.0-28+deb12u1 [167 kB]
+#9 3.436 debconf: delaying package configuration, since apt-utils is not installed
+#9 3.474 Fetched 21.7 MB in 0s (123 MB/s)
+#9 3.508 Selecting previously unselected package libcurl3-gnutls:amd64.
+#9 3.508 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 13261 files and directories currently installed.)
+#9 3.544 Preparing to unpack .../00-libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb ...
+#9 3.555 Unpacking libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#9 3.625 Selecting previously unselected package libexpat1:amd64.
+#9 3.627 Preparing to unpack .../01-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+#9 3.632 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#9 3.675 Selecting previously unselected package liberror-perl.
+#9 3.678 Preparing to unpack .../02-liberror-perl_0.17029-2_all.deb ...
+#9 3.683 Unpacking liberror-perl (0.17029-2) ...
+#9 3.720 Selecting previously unselected package git-man.
+#9 3.722 Preparing to unpack .../03-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#9 3.727 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#9 3.860 Selecting previously unselected package git.
+#9 3.863 Preparing to unpack .../04-git_1%3a2.39.5-0+deb12u3_amd64.deb ...
+#9 3.872 Unpacking git (1:2.39.5-0+deb12u3) ...
+#9 4.406 Selecting previously unselected package icu-devtools.
+#9 4.409 Preparing to unpack .../05-icu-devtools_72.1-3+deb12u1_amd64.deb ...
+#9 4.414 Unpacking icu-devtools (72.1-3+deb12u1) ...
+#9 4.466 Selecting previously unselected package libicu-dev:amd64.
+#9 4.468 Preparing to unpack .../06-libicu-dev_72.1-3+deb12u1_amd64.deb ...
+#9 4.474 Unpacking libicu-dev:amd64 (72.1-3+deb12u1) ...
+#9 5.293 Selecting previously unselected package libzip4:amd64.
+#9 5.296 Preparing to unpack .../07-libzip4_1.7.3-1+b1_amd64.deb ...
+#9 5.301 Unpacking libzip4:amd64 (1.7.3-1+b1) ...
+#9 5.339 Selecting previously unselected package zlib1g-dev:amd64.
+#9 5.341 Preparing to unpack .../08-zlib1g-dev_1%3a1.2.13.dfsg-1_amd64.deb ...
+#9 5.346 Unpacking zlib1g-dev:amd64 (1:1.2.13.dfsg-1) ...
+#9 5.406 Selecting previously unselected package libzip-dev:amd64.
+#9 5.408 Preparing to unpack .../09-libzip-dev_1.7.3-1+b1_amd64.deb ...
+#9 5.414 Unpacking libzip-dev:amd64 (1.7.3-1+b1) ...
+#9 5.468 Selecting previously unselected package unzip.
+#9 5.470 Preparing to unpack .../10-unzip_6.0-28+deb12u1_amd64.deb ...
+#9 5.475 Unpacking unzip (6.0-28+deb12u1) ...
+#9 5.535 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+#9 5.551 Setting up libzip4:amd64 (1.7.3-1+b1) ...
+#9 5.567 Setting up unzip (6.0-28+deb12u1) ...
+#9 5.585 Setting up libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+#9 5.601 Setting up liberror-perl (0.17029-2) ...
+#9 5.616 Setting up icu-devtools (72.1-3+deb12u1) ...
+#9 5.631 Setting up zlib1g-dev:amd64 (1:1.2.13.dfsg-1) ...
+#9 5.647 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#9 5.662 Setting up libicu-dev:amd64 (72.1-3+deb12u1) ...
+#9 5.678 Setting up libzip-dev:amd64 (1.7.3-1+b1) ...
+#9 5.693 Setting up git (1:2.39.5-0+deb12u3) ...
+#9 5.718 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#9 7.945 Configuring for:
+#9 7.945 PHP Version:             8.4
+#9 7.945 PHP Api Version:         20240924
+#9 7.945 Zend Module Api No:      20240924
+#9 7.945 Zend Extension Api No:   420240924
+#9 8.662 checking for grep that handles long lines and -e... /usr/bin/grep
+#9 8.665 checking for egrep... /usr/bin/grep -E
+#9 8.667 checking for a sed that does not truncate output... /usr/bin/sed
+#9 8.699 checking build system type... x86_64-pc-linux-gnu
+#9 8.705 checking host system type... x86_64-pc-linux-gnu
+#9 8.705 checking target system type... x86_64-pc-linux-gnu
+#9 8.733 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#9 8.770 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#9 8.781 checking for gawk... no
+#9 8.782 checking for nawk... nawk
+#9 8.782 checking if nawk is broken... no
+#9 8.786 checking for pkg-config... /usr/bin/pkg-config
+#9 8.786 checking pkg-config is at least version 0.9.0... yes
+#9 8.789 checking for cc... cc
+#9 8.816 checking whether the C compiler works... yes
+#9 8.861 checking for C compiler default output file name... a.out
+#9 8.863 checking for suffix of executables... 
+#9 8.904 checking whether we are cross compiling... no
+#9 8.958 checking for suffix of object files... o
+#9 8.981 checking whether the compiler supports GNU C... yes
+#9 9.003 checking whether cc accepts -g... yes
+#9 9.029 checking for cc option to enable C11 features... none needed
+#9 9.087 checking how to run the C preprocessor... cc -E
+#9 9.145 checking for icc... no
+#9 9.156 checking for suncc... no
+#9 9.167 checking for system library directory... lib
+#9 9.168 checking if compiler supports -Wl,-rpath,... yes
+#9 9.225 checking for PHP prefix... /usr/local
+#9 9.225 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#9 9.225 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#9 9.225 checking for PHP installed headers prefix... /usr/local/include/php
+#9 9.225 checking if debugging is enabled... no
+#9 9.253 checking if PHP is built with thread safety (ZTS)... no
+#9 9.272 
+#9 9.272 Configuring extension
+#9 9.273 checking for MySQL support for PDO... yes, shared
+#9 9.274 checking for MySQL Unix socket location... 
+#9 9.275 checking for PDO includes... /usr/local/include/php/ext
+#9 9.285 
+#9 9.285 Configuring libtool
+#9 9.285 checking for a sed that does not truncate output... /usr/bin/sed
+#9 9.289 checking for ld used by cc... /usr/bin/ld
+#9 9.294 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#9 9.297 checking for /usr/bin/ld option to reload object files... -r
+#9 9.297 checking for BSD-compatible nm... /usr/bin/nm -B
+#9 9.301 checking whether ln -s works... yes
+#9 9.301 checking how to recognize dependent libraries... pass_all
+#9 9.323 checking for stdio.h... yes
+#9 9.343 checking for stdlib.h... yes
+#9 9.367 checking for string.h... yes
+#9 9.393 checking for inttypes.h... yes
+#9 9.421 checking for stdint.h... yes
+#9 9.449 checking for strings.h... yes
+#9 9.476 checking for sys/stat.h... yes
+#9 9.504 checking for sys/types.h... yes
+#9 9.531 checking for unistd.h... yes
+#9 9.563 checking for dlfcn.h... yes
+#9 9.594 checking the maximum length of command line arguments... 1572864
+#9 9.600 checking command to parse /usr/bin/nm -B output from cc object... ok
+#9 9.671 checking for objdir... .libs
+#9 9.676 checking for ar... ar
+#9 9.676 checking for ranlib... ranlib
+#9 9.677 checking for strip... strip
+#9 9.734 checking if cc supports -fno-rtti -fno-exceptions... no
+#9 9.756 checking for cc option to produce PIC... -fPIC
+#9 9.757 checking if cc PIC flag -fPIC works... yes
+#9 9.777 checking if cc static flag -static works... yes
+#9 9.850 checking if cc supports -c -o file.o... yes
+#9 9.878 checking whether the cc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+#9 9.893 checking whether -lc should be explicitly linked in... no
+#9 9.920 checking dynamic linker characteristics... GNU/Linux ld.so
+#9 9.937 checking how to hardcode library paths into programs... immediate
+#9 9.938 checking whether stripping libraries is possible... yes
+#9 9.942 checking if libtool supports shared libraries... yes
+#9 9.942 checking whether to build shared libraries... yes
+#9 9.943 checking whether to build static libraries... no
+#9 10.08 
+#9 10.08 creating libtool
+#9 10.10 appending configuration tag "CXX" to libtool
+#9 10.11 
+#9 10.11 Generating files
+#9 10.13 configure: creating build directories
+#9 10.15 configure: creating Makefile
+#9 10.16 configure: patching config.h.in
+#9 10.16 configure: creating ./config.status
+#9 10.21 config.status: creating config.h
+#9 10.25 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -o pdo_mysql.lo  -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo
+#9 10.34 mkdir .libs
+#9 10.34  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/pdo_mysql.c -MMD -MF pdo_mysql.dep -MT pdo_mysql.lo  -fPIC -DPIC -o .libs/pdo_mysql.o
+#9 10.63 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -o mysql_driver.lo  -MMD -MF mysql_driver.dep -MT mysql_driver.lo
+#9 10.73  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_driver.c -MMD -MF mysql_driver.dep -MT mysql_driver.lo  -fPIC -DPIC -o .libs/mysql_driver.o
+#9 11.17 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -o mysql_statement.lo  -MMD -MF mysql_statement.dep -MT mysql_statement.lo
+#9 11.26  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_statement.c -MMD -MF mysql_statement.dep -MT mysql_statement.lo  -fPIC -DPIC -o .libs/mysql_statement.o
+#9 11.54 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE   -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_sql_parser.c -o mysql_sql_parser.lo  -MMD -MF mysql_sql_parser.dep -MT mysql_sql_parser.lo
+#9 11.63  cc -I. -I/usr/src/php/ext/pdo_mysql -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_ENABLE_STATIC_TSRMLS_CACHE=1 -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/pdo_mysql/mysql_sql_parser.c -MMD -MF mysql_sql_parser.dep -MT mysql_sql_parser.lo  -fPIC -DPIC -o .libs/mysql_sql_parser.o
+#9 11.82 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=link cc -shared -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o pdo_mysql.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/pdo_mysql/modules  pdo_mysql.lo mysql_driver.lo mysql_statement.lo mysql_sql_parser.lo 
+#9 11.92 cc -shared  .libs/pdo_mysql.o .libs/mysql_driver.o .libs/mysql_statement.o .libs/mysql_sql_parser.o   -Wl,-O1 -Wl,-soname -Wl,pdo_mysql.so -o .libs/pdo_mysql.so
+#9 11.94 creating pdo_mysql.la
+#9 11.95 (cd .libs && rm -f pdo_mysql.la && ln -s ../pdo_mysql.la pdo_mysql.la)
+#9 11.95 /bin/bash /usr/src/php/ext/pdo_mysql/libtool --tag=CC --mode=install cp ./pdo_mysql.la /usr/src/php/ext/pdo_mysql/modules
+#9 11.98 cp ./.libs/pdo_mysql.so /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.so
+#9 11.98 cp ./.libs/pdo_mysql.lai /usr/src/php/ext/pdo_mysql/modules/pdo_mysql.la
+#9 12.00 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/pdo_mysql/modules
+#9 12.01 ----------------------------------------------------------------------
+#9 12.01 Libraries have been installed in:
+#9 12.01    /usr/src/php/ext/pdo_mysql/modules
+#9 12.01 
+#9 12.01 If you ever happen to want to link against installed libraries
+#9 12.01 in a given directory, LIBDIR, you must either use libtool, and
+#9 12.01 specify the full pathname of the library, or use the `-LLIBDIR'
+#9 12.01 flag during linking and do at least one of the following:
+#9 12.01    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#9 12.01      during execution
+#9 12.01    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#9 12.01      during linking
+#9 12.01    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#9 12.01    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#9 12.01 
+#9 12.01 See any operating system documentation about shared libraries for
+#9 12.01 more information, such as the ld(1) and ld.so(8) manual pages.
+#9 12.02 ----------------------------------------------------------------------
+#9 12.02 
+#9 12.02 Build complete.
+#9 12.02 Don't forget to run 'make test'.
+#9 12.02 
+#9 12.05 + strip --strip-all modules/pdo_mysql.so
+#9 12.07 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20240924/
+#9 12.15 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#9 12.15 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#9 12.16 find . -name \*.la -o -name \*.a | xargs rm -f
+#9 12.16 find . -name \*.so | xargs rm -f
+#9 12.17 find . -name .libs -a -type d|xargs rm -rf
+#9 12.17 rm -f libphp.la      modules/* libs/*
+#9 12.17 rm -f ext/opcache/jit/ir/gen_ir_fold_hash
+#9 12.17 rm -f ext/opcache/jit/ir/minilua
+#9 12.17 rm -f ext/opcache/jit/ir/ir_fold_hash.h
+#9 12.18 rm -f ext/opcache/jit/ir/ir_emit_x86.h
+#9 12.18 rm -f ext/opcache/jit/ir/ir_emit_aarch64.h
+#9 12.21 Configuring for:
+#9 12.21 PHP Version:             8.4
+#9 12.21 PHP Api Version:         20240924
+#9 12.21 Zend Module Api No:      20240924
+#9 12.21 Zend Extension Api No:   420240924
+#9 12.90 checking for grep that handles long lines and -e... /usr/bin/grep
+#9 12.91 checking for egrep... /usr/bin/grep -E
+#9 12.91 checking for a sed that does not truncate output... /usr/bin/sed
+#9 12.94 checking build system type... x86_64-pc-linux-gnu
+#9 12.94 checking host system type... x86_64-pc-linux-gnu
+#9 12.95 checking target system type... x86_64-pc-linux-gnu
+#9 12.97 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#9 13.01 shtool:echo:Warning: unable to determine terminal sequence for bold mode
+#9 13.02 checking for gawk... no
+#9 13.02 checking for nawk... nawk
+#9 13.02 checking if nawk is broken... no
+#9 13.02 checking for pkg-config... /usr/bin/pkg-config
+#9 13.02 checking pkg-config is at least version 0.9.0... yes
+#9 13.03 checking for cc... cc
+#9 13.05 checking whether the C compiler works... yes
+#9 13.09 checking for C compiler default output file name... a.out
+#9 13.09 checking for suffix of executables... 
+#9 13.13 checking whether we are cross compiling... no
+#9 13.18 checking for suffix of object files... o
+#9 13.20 checking whether the compiler supports GNU C... yes
+#9 13.22 checking whether cc accepts -g... yes
+#9 13.25 checking for cc option to enable C11 features... none needed
+#9 13.30 checking how to run the C preprocessor... cc -E
+#9 13.35 checking for icc... no
+#9 13.37 checking for suncc... no
+#9 13.38 checking for system library directory... lib
+#9 13.38 checking if compiler supports -Wl,-rpath,... yes
+#9 13.46 checking for PHP prefix... /usr/local
+#9 13.46 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#9 13.46 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20240924
+#9 13.46 checking for PHP installed headers prefix... /usr/local/include/php
+#9 13.46 checking if debugging is enabled... no
+#9 13.48 checking if PHP is built with thread safety (ZTS)... no
+#9 13.50 
+#9 13.50 Configuring extension
+#9 13.50 checking whether to enable multibyte string support... yes, shared
+#9 13.50 checking whether to enable multibyte regex support (requires oniguruma)... yes
+#9 13.50 checking for oniguruma... no
+#9 13.51 configure: error: Package requirements (oniguruma) were not met:
+#9 13.51 
+#9 13.51 Package 'oniguruma', required by 'virtual:world', not found
+#9 13.51 
+#9 13.51 Consider adjusting the PKG_CONFIG_PATH environment variable if you
+#9 13.51 installed software in a non-standard prefix.
+#9 13.51 
+#9 13.51 Alternatively, you may set the environment variables ONIG_CFLAGS
+#9 13.51 and ONIG_LIBS to avoid the need to call pkg-config.
+#9 13.51 See the pkg-config man page for more details.
+#9 ERROR: process "/bin/sh -c apt-get update && apt-get install -y --no-install-recommends     git     unzip     libicu-dev     libzip-dev     && docker-php-ext-install         pdo_mysql         mbstring         bcmath         intl         zip         opcache     && apt-get clean     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 1
+------
+ > [stage-0 2/6] RUN apt-get update && apt-get install -y --no-install-recommends     git     unzip     libicu-dev     libzip-dev     && docker-php-ext-install         pdo_mysql         mbstring         bcmath         intl         zip         opcache     && apt-get clean     && rm -rf /var/lib/apt/lists/*:
+13.51 configure: error: Package requirements (oniguruma) were not met:
+13.51 
+13.51 Package 'oniguruma', required by 'virtual:world', not found
+13.51 
+13.51 Consider adjusting the PKG_CONFIG_PATH environment variable if you
+13.51 installed software in a non-standard prefix.
+13.51 
+13.51 Alternatively, you may set the environment variables ONIG_CFLAGS
+13.51 and ONIG_LIBS to avoid the need to call pkg-config.
+13.51 See the pkg-config man page for more details.
+------
+Dockerfile:3
+
+--------------------
+
+   2 |     
+
+   3 | >>> RUN apt-get update && apt-get install -y --no-install-recommends \
+
+   4 | >>>     git \
+
+   5 | >>>     unzip \
+
+   6 | >>>     libicu-dev \
+
+   7 | >>>     libzip-dev \
+
+   8 | >>>     && docker-php-ext-install \
+
+   9 | >>>         pdo_mysql \
+
+  10 | >>>         mbstring \
+
+  11 | >>>         bcmath \
+
+  12 | >>>         intl \
+
+  13 | >>>         zip \
+
+  14 | >>>         opcache \
+
+  15 | >>>     && apt-get clean \
+
+  16 | >>>     && rm -rf /var/lib/apt/lists/*
+
+  17 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c apt-get update && apt-get install -y --no-install-recommends     git     unzip     libicu-dev     libzip-dev     && docker-php-ext-install         pdo_mysql         mbstring         bcmath         intl         zip         opcache     && apt-get clean     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 1
+
