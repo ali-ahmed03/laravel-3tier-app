@@ -37,7 +37,7 @@ jobs:
       - name: Run Playwright tests
         run: npm test
         env:
-          BASE_URL: http://16.16.192.163
+          BASE_URL: http://16.16.141.113
 
       - name: Upload Playwright test results
         if: always()
