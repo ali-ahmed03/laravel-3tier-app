@@ -23,3 +23,14 @@ Thumbs.db
 # Private keys
 *.pem
 *.key
+
+# Playwright dependencies
+/tests/playwright/node_modules/
+
+# Playwright generated reports and results
+/tests/playwright/test-results/
+/tests/playwright/playwright-report/
+/tests/playwright/blob-report/
+
+# Playwright debug files
+/tests/playwright/playwright/.cache/

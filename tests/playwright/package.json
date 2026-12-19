@@ -1,0 +1,15 @@
+{
+  "name": "laravel-task-manager-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end browser tests for the Laravel Task Manager",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}
