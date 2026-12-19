@@ -1,0 +1,44 @@
+---
+- name: Inspect Laravel production server
+  hosts: laravel_servers
+  gather_facts: true
+
+  tasks:
+    - name: Display server hostname
+      ansible.builtin.debug:
+        msg: "Hostname: {{ ansible_hostname }}"
+
+    - name: Display operating system
+      ansible.builtin.debug:
+        msg: "OS: {{ ansible_distribution }} {{ ansible_distribution_version }}"
+
+    - name: Display available memory
+      ansible.builtin.debug:
+        msg: "Total memory: {{ ansible_memtotal_mb }} MB"
+
+    - name: Check Docker version
+      ansible.builtin.command: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Display Docker version
+      ansible.builtin.debug:
+        var: docker_version.stdout
+
+    - name: Check Docker Compose version
+      ansible.builtin.command: docker compose version
+      register: compose_version
+      changed_when: false
+
+    - name: Display Docker Compose version
+      ansible.builtin.debug:
+        var: compose_version.stdout
+
+    - name: Check deployment directory
+      ansible.builtin.stat:
+        path: /home/ubuntu/laravel-3tier
+      register: deployment_directory
+
+    - name: Display deployment directory status
+      ansible.builtin.debug:
+        msg: "Deployment directory exists: {{ deployment_directory.stat.exists }}"
