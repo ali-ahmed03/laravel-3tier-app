@@ -1,0 +1,69 @@
+---
+- name: Deploy Laravel Task Manager to AWS EC2
+  hosts: laravel_servers
+  gather_facts: false
+
+  tasks:
+
+    - name: Validate Docker Compose configuration
+      become: true
+      ansible.builtin.command:
+        argv:
+          - docker
+          - compose
+          - -f
+          - compose.deploy.yaml
+          - config
+          - --quiet
+      args:
+        chdir: /home/ubuntu/laravel-3tier
+      changed_when: false
+
+    - name: Pull latest Laravel and Nginx images
+      become: true
+      ansible.builtin.command:
+        argv:
+          - docker
+          - compose
+          - -f
+          - compose.deploy.yaml
+          - pull
+          - app
+          - web
+      args:
+        chdir: /home/ubuntu/laravel-3tier
+      register: image_pull
+
+    - name: Recreate application and web containers
+      become: true
+      ansible.builtin.command:
+        argv:
+          - docker
+          - compose
+          - -f
+          - compose.deploy.yaml
+          - up
+          - -d
+          - --no-deps
+          - app
+          - web
+      args:
+        chdir: /home/ubuntu/laravel-3tier
+      register: deployment_result
+
+    - name: Wait for application HTTP health check
+      become: true
+      ansible.builtin.command:
+        argv:
+          - curl
+          - -fsS
+          - http://localhost/
+      register: health_check
+      changed_when: false
+      retries: 12
+      delay: 5
+      until: health_check.rc == 0
+
+    - name: Display deployment result
+      ansible.builtin.debug:
+        msg: "Laravel Task Manager deployment completed successfully!"

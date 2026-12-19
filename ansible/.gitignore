@@ -1,0 +1,3 @@
+# Local Ansible inventory and generated files
+/inventory/hosts.ini
+/inventory/*.retry
