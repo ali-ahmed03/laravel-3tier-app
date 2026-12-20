@@ -1,0 +1,8 @@
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: laravel-task-manager
+  labels:
+    app.kubernetes.io/name: laravel-task-manager
+    app.kubernetes.io/part-of: laravel-3tier-app

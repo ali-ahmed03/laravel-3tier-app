@@ -1,0 +1,29 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: laravel-migrations
+  namespace: laravel-task-manager
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: laravel-migrations
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: aliahmed313/laravel-3tier-app:latest
+          imagePullPolicy: IfNotPresent
+          command:
+            - php
+            - artisan
+            - migrate
+            - --force
+          workingDir: /var/www
+          envFrom:
+            - configMapRef:
+                name: laravel-config
+            - secretRef:
+                name: laravel-secrets
